@@ -1548,5 +1548,24 @@ $('dl-tgs').onclick = async () => {
 if (!window.DecompressionStream) msg('m-file','متصفحك قديم، حدّثه حتى تشتغل ملفات TGS','err');
 refresh();
 </script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>
+const WORKER_URL = 'https://bold-disk-6871.hthypp.workers.dev';
+(() => {
+  const tg = window.Telegram && window.Telegram.WebApp;
+  if (!tg || !tg.initData) return;
+  tg.ready(); tg.expand();
+  window.download = async (blob, name) => {
+    try{
+      const f = new FormData();
+      f.append('initData', tg.initData);
+      f.append('file', blob, name);
+      const r = await fetch(WORKER_URL, {method:'POST', body:f});
+      if (!r.ok) throw 0;
+      msg('m-make', '✅ انرسل الملف للمحادثة ويا البوت.', 'ok');
+    }catch(e){ msg('m-make', 'ما انرسل الملف. تأكد من رابط الـ Worker والتوكن.', 'err'); }
+  };
+})();
+</script>
 </body>
 </html>
